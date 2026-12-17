@@ -1,0 +1,8 @@
+# Build log
+
+## Day 1 — 2026-12-17
+**Hours worked:** [CONFIRM — enter the real number of hours you worked today]
+**Shipped today:** Project scaffold (TypeScript, Vitest, git). Deterministic cost engine with five levers applied in a fixed order and lever attribution, so savings are never double-counted. 13 engine tests and 4 catalog tests passing. Price catalog for OpenAI, Anthropic, Google, Mistral, DeepSeek and Groq (open-weight), each price copied from an official pricing page and recorded in PRICING_SOURCES.md. The engine's own assumptions are written in the code (cache hit rate 90%, minimum cacheable prefix 1,024 tokens, easy-request share per task type, 20% committed discount).
+**Learned:** Official pricing pages redirect. OpenAI and Anthropic both redirected to new URLs, so PRICING_SOURCES.md uses the URLs they redirected to. Mistral's marketing page and API docs disagree on Large 4's price. Groq does not list Llama prices, so the open-weight model in the catalog is gpt-oss. My first routing draft sent easy requests to any cheaper model, not only efficient-tier ones. I caught it on review and narrowed the rule; a test now checks the routing savings.
+**Stuck on:** Several catalog entries need re-checking before submission: the Mistral price conflict, the Groq 20B price, the Mistral and Ministral API ids (taken from URL slugs), and the Gemini preview model. Model tiers are draft judgements and still need benchmark sources in MODEL_TIERS.md.
+**Tomorrow:** Write MODEL_TIERS.md with a source for each tier placement. Build the intake schema and validation (zod), and the fallback path. Start the Next.js app shell.
