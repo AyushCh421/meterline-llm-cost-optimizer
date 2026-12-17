@@ -94,3 +94,27 @@ describe('abuse limits', () => {
     expect(checkSpend(new Date('2026-12-18T00:00:01Z')).ok).toBe(true);
   });
 });
+
+import { parseGeminiResponse, intakeCostUsd } from '../src/intake/gemini';
+
+describe('Gemini adapter', () => {
+  it('joins the text parts and reads token usage from a Gemini response', () => {
+    const r = parseGeminiResponse({
+      candidates: [{ content: { parts: [{ text: '{"lines":' }, { text: '[]}' }] } }],
+      usageMetadata: { promptTokenCount: 800, candidatesTokenCount: 120 },
+    });
+    expect(r.text).toBe('{"lines":[]}');
+    expect(r.usage).toEqual({ inputTokens: 800, outputTokens: 120 });
+  });
+
+  it('returns empty text and zero usage when the response has no candidates', () => {
+    const r = parseGeminiResponse({});
+    expect(r.text).toBe('');
+    expect(r.usage).toEqual({ inputTokens: 0, outputTokens: 0 });
+  });
+
+  it('estimates intake cost at list price for the spend cap', () => {
+    // 1M input at $0.25 plus 1M output at $1.50 = $1.75
+    expect(intakeCostUsd({ inputTokens: 1_000_000, outputTokens: 1_000_000 })).toBeCloseTo(1.75, 6);
+  });
+});

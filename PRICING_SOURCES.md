@@ -42,3 +42,8 @@ All prices are USD per 1M tokens, standard (non-priority, non-flex) tier, as lis
 - openai/gpt-oss-20b: input $0.17, output $0.36 — https://groq.com/pricing — checked 2026-12-17. **Not explicitly labelled on the page.** It appeared in the model listing without a separate heading. Re-check before submission.
 - **Note:** the page lists Llama models only as "contact sales", so the brief's Llama example is not priced here. gpt-oss is an open-weight model served by a hosted provider, which meets the requirement.
 - Groq batch and cache prices are not on the page, so both are modelled as unavailable.
+
+## Intake model (used for the plain-English step)
+- gemini-3.1-flash-lite (free tier): free of charge per https://ai.google.dev/gemini-api/docs/pricing. Paid list price used only for the spend-cap estimate: input $0.25, output $1.50 per 1M tokens — checked 2026-12-17.
+- **Free-tier data use:** Google may use prompts sent on the free tier to improve its products. Visitor descriptions are sent to Google, so the FAQ must say so.
+- **Free-tier rate limits:** not published on the docs pages. Check them in Google AI Studio at https://aistudio.google.com/rate-limit before launch.

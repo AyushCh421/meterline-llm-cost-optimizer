@@ -2,7 +2,7 @@
 
 The only LLM call in the product is the plain-English intake. Cost calculation and recommendations are deterministic code and never touch a model.
 
-## Intake system prompt (sent to claude-haiku-5-5)
+## Intake system prompt (sent to gemini-3.1-flash-lite)
 
 The live prompt is generated in `src/intake/prompt.ts`. The model list is filled in from the catalog at build time. The text below is the template.
 

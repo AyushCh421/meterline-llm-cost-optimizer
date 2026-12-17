@@ -17,11 +17,11 @@ Requirements: Node 22 or later.
 
 ```bash
 npm install
-cp .env.example .env.local   # then add your ANTHROPIC_API_KEY
+cp .env.example .env.local   # then add your GEMINI_API_KEY
 npm run dev                  # http://localhost:3000
 ```
 
-Without `ANTHROPIC_API_KEY`, the plain-English intake falls back to the manual form, and the rest of the tool still works.
+Without `GEMINI_API_KEY`, the plain-English intake falls back to the manual form, and the rest of the tool still works.
 
 ### Checks
 
@@ -36,14 +36,14 @@ npm run build
 
 1. Push the repo to GitHub.
 2. In Vercel, choose "Add New Project", import the repo, and accept the Next.js defaults.
-3. Under Environment Variables, add `ANTHROPIC_API_KEY` and `DAILY_SPEND_CAP_USD` (use 3).
+3. Under Environment Variables, add `GEMINI_API_KEY` and `DAILY_SPEND_CAP_USD` (use 3).
 4. Deploy, then check the URL loads.
 
 ### Environment variables
 
 | Name | Required | Purpose |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | For plain-English intake | Server-only key for Claude Haiku 5.5. Never sent to the browser. |
+| `GEMINI_API_KEY` | For plain-English intake | Server-only key for Gemini 3.1 Flash-Lite (free tier). Never sent to the browser. |
 | `DAILY_SPEND_CAP_USD` | No (default 3) | Hard daily ceiling on estimated LLM spend. Keep at or below 5. |
 
 ## Decisions

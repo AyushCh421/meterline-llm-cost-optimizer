@@ -8,7 +8,7 @@ flowchart LR
   U -->|structured form| UI
   UI -->|POST /api/intake| IN[Intake route]
   IN -->|rate limit, length cap, spend cap| LIM[(in-memory limits)]
-  IN -->|system prompt + text| LLM[Claude Haiku 5.5]
+  IN -->|system prompt + text| LLM[Gemini 3.1 Flash-Lite (free tier)]
   LLM -->|JSON| VAL[Zod schema validation]
   VAL -->|valid draft| UI
   VAL -->|invalid or timeout| FB[Manual form fallback]
@@ -21,7 +21,7 @@ flowchart LR
 ## Data flow: plain English to report
 
 1. The visitor types a description, or fills in the form directly.
-2. **Intake (LLM, optional).** The server calls Claude Haiku 5.5 with the intake prompt. The reply must be JSON that matches the schema. The server never sends the API key to the browser.
+2. **Intake (LLM, optional).** The server calls Gemini 3.1 Flash-Lite (free tier) with the intake prompt. The reply must be JSON that matches the schema. The server never sends the API key to the browser.
 3. **Validation (deterministic).** Zod checks every field. Unknown model ids, out-of-range shares, and unknown enum values are rejected. On any failure the visitor sees the manual form with a reason.
 4. **Review.** The extracted values are shown in editable form. Inferred fields are marked.
 5. **Calculation (deterministic).** `/api/optimise` runs the engine. It applies the levers in a fixed order and records each saving. No model is involved.
@@ -43,7 +43,7 @@ flowchart LR
 - **Timeout:** the intake call is aborted after 8 seconds, then falls back to the form.
 - **Per-IP rate limit:** 5 requests per minute and 30 per day.
 - **Daily spend cap:** estimated LLM spend is tracked from real token usage. Calls stop once it reaches the cap, which defaults to $3 and must stay at or below $5.
-- **Maximum cost per call:** under $0.001 at Haiku's list price (about 500 input tokens plus the 1,024-token output cap).
+- **Maximum cost per call:** about $0.002 at Gemini 3.1 Flash-Lite's list price (about 500 input tokens plus the 1,024-token output cap). On the free tier the real cost is $0.
 
 **Limitation:** these counters live in memory, so on serverless each instance has its own. Before launch they must move to a shared store, so the cap holds across all instances.
 

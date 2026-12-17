@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { parseIntake } from '../../../src/intake/parse';
-import { makeLlmCall } from '../../../src/intake/anthropic';
+import { makeLlmCall } from '../../../src/intake/gemini';
 import { intakeSystemPrompt } from '../../../src/intake/prompt';
 import { checkIp, checkSpend, recordSpend } from '../../../src/server/limits';
 import { MAX_INTAKE_CHARS } from '../../../src/intake/schema';
